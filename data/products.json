@@ -1705,14 +1705,25 @@
   {
     "id": "LOT-0132",
     "sku": "LOT-0132",
-    "name": "Anti-Tarnish Item (10-Dec Line 22)",
+    "name": "Anti-Tarnish Emerald & Crystal Rings Collection",
     "category": "Anti-Tarnish",
     "size": "-",
-    "color": "-",
+    "color": "Gold / Emerald, Pink & Clear",
     "stock": 36,
-    "price": 150,
+    "price": 200,
     "buy_price": 95.0,
-    "media": [],
+    "media": [
+      {
+        "url": "/uploads/LOT-0132_rings_top.jpg",
+        "type": "image",
+        "name": "Rings Tray View"
+      },
+      {
+        "url": "/uploads/LOT-0132_rings_video.mp4",
+        "type": "video",
+        "name": "Rings Video"
+      }
+    ],
     "zoho_synced": true
   },
   {
