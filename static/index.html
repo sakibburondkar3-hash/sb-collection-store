@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SB Collection — Modest Wear, Abayas & Anti-Tarnish Jewelry</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6e655f;
+      --accent: #8c5a3c;
+      --accent-dark: #6b422a;
+      --border: #e6dfd5;
+      --badge: #f3ece2;
+      --danger: #9b2c2c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .topbar { background: var(--ink); color: #f6efe6; text-align: center; padding: 8px 16px; font-size: 13px; letter-spacing: 0.3px; }
+    .topbar strong { color: #f0c987; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.8px; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.15s; }
+    .btn:hover { background: var(--badge); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .controls { max-width: 1200px; margin: 18px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .search { flex: 1; min-width: 220px; max-width: 380px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 14px; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pill { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; cursor: pointer; font-weight: 500; }
+    .cat-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid { max-width: 1200px; margin: 20px auto 48px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s; }
+    .card:hover { transform: translateY(-2px); }
+    .media-box { position: relative; height: 220px; background: #efe9e0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: cover; }
+    .no-media { text-align: center; color: var(--muted); font-size: 12px; padding: 16px; }
+    .media-count { position: absolute; bottom: 8px; right: 8px; background: rgba(30,27,24,0.75); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .sku-row { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+    .title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .price-row { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 17px; font-weight: 700; color: var(--accent-dark); }
+    .stock { font-size: 12px; color: #2f6f44; font-weight: 600; }
+    .stock.out { color: var(--danger); }
+    .admin-bar { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .admin-bar input[type="number"] { width: 90px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 14px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; position: relative; }
+    .modal h2 { font-size: 18px; margin-bottom: 12px; }
+    .close-btn { position: absolute; right: 14px; top: 12px; border: none; background: none; font-size: 22px; cursor: pointer; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .policy-box { background: #fdf3f2; border: 1px solid #f0c9c6; color: var(--danger); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin: 10px 0; }
+    .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+    .gallery-strip img, .gallery-strip video { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    footer { background: var(--ink); color: #dcd3c8; padding: 26px 20px; text-align: center; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>SB COLLECTION</strong> • Shrivardhan | <strong>Prepaid Orders Only (No COD)</strong> • <strong>No Return / No Exchange Policy</strong> • WhatsApp: 8983559326
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <h1>SB COLLECTION</h1>
+        <p>Abayas • Co-ord Sets • Suits • Anti-Tarnish Jewelry | Synced with Zoho Books</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.instagram.com/_sb.collection.co/" target="_blank" style="text-decoration:none;">Instagram</a>
+        <a class="btn" href="https://wa.me/918983559326" target="_blank" style="text-decoration:none;">WhatsApp</a>
+        <button class="btn" onclick="toggleAdmin()" id="adminBtn">Owner Mode: OFF</button>
+        <button class="btn" onclick="openZohoModal()">Zoho Sync</button>
+        <button class="btn btn-primary" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input class="search" id="searchInput" placeholder="Search Abaya, Co-ord, Anti-Tarnish, SKU..." oninput="render()" />
+    <div class="cats" id="catPills"></div>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <footer>
+    <strong>SB Collection</strong> — 1st Flr, Shop 06, Hanzala Complex, Shrivardhan 402110 | Phone/WhatsApp: 8983559326<br/>
+    All orders are <strong>Prepaid Only (No COD)</strong>. Strict <strong>No Return / No Exchange</strong> policy once sold.
+  </footer>
+
+  <!-- Cart & Prepaid Checkout Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+      <h2>Your Order (Prepaid Only)</h2>
+      <div id="cartItems"></div>
+      <div class="policy-box">
+        <strong>Store Policy:</strong> Prepaid Orders Only (No COD). No Return, No Exchange, and No Refund once sold.
+      </div>
+      <div class="field"><label>Full Name</label><input id="custName" placeholder="e.g. Ayesha Khan" /></div>
+      <div class="field"><label>WhatsApp / Mobile Number</label><input id="custPhone" placeholder="10-digit mobile number" /></div>
+      <div class="field"><label>Full Delivery Address & Pincode</label><textarea id="custAddr" rows="2" placeholder="House/Building, Street, City (e.g. Dapoli), Pincode"></textarea></div>
+      <div class="field"><label>UPI Transaction Ref (Optional / Pay via WhatsApp)</label><input id="upiRef" placeholder="Enter UPI Ref after paying to 8983559326" /></div>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="placeOrder()">Confirm Prepaid Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Gallery Modal -->
+  <div class="modal-backdrop" id="mediaModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('mediaModal')">&times;</button>
+      <h2 id="mediaTitle">Product Media</h2>
+      <p id="mediaMeta" style="font-size:13px; color:var(--muted);"></p>
+      <div class="gallery-strip" id="mediaGallery"></div>
+    </div>
+  </div>
+
+  <!-- Zoho Books Integration Modal -->
+  <div class="modal-backdrop" id="zohoModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('zohoModal')">&times;</button>
+      <h2>Zoho Books Integration (SB COLLECTION ARATHI)</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Status: <strong id="zohoStatusText">Checking...</strong><br/>
+        Organization ID: <code>60096037496</code> (books.zoho.in)
+      </p>
+      <div class="field"><label>Organization ID</label><input id="zohoOrgId" value="60096037496" /></div>
+      <div class="field"><label>Zoho OAuth Access Token</label><input id="zohoToken" type="password" placeholder="Paste Zoho Books OAuth token to enable live sync" /></div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-primary" onclick="saveZohoConfig()">Save Zoho Token</button>
+        <button class="btn" onclick="syncFromZoho()">Pull Stock & Prices from Zoho</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let products = [];
+    let cart = [];
+    let activeCat = 'All';
+    let adminMode = false;
+
+    async function loadProducts() {
+      const res = await fetch('/api/products');
+      products = await res.json();
+      buildCategories();
+      render();
+    }
+
+    function buildCategories() {
+      const cats = ['All', ...new Set(products.map(p => p.category))];
+      const el = document.getElementById('catPills');
+      el.innerHTML = cats.map(c =>
+        `<button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCat(c) { activeCat = c; buildCategories(); render(); }
+
+    function toggleAdmin() {
+      adminMode = !adminMode;
+      document.getElementById('adminBtn').textContent = `Owner Mode: ${adminMode ? 'ON' : 'OFF'}`;
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = products.filter(p => {
+        if (activeCat !== 'All' && p.category !== activeCat) return false;
+        if (!q) return true;
+        return (p.name + ' ' + p.sku + ' ' + p.category).toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = filtered.map(p => {
+        const first = p.media && p.media[0];
+        let mediaHtml = `<div class="no-media">No Photo/Video Yet<br/>${p.category}</div>`;
+        if (first) {
+          mediaHtml = first.type === 'video'
+            ? `<video src="${first.url}" muted playsinline controls></video>`
+            : `<img src="${first.url}" alt="${p.name}" />`;
+        }
+        const countBadge = p.media && p.media.length ? `<span class="media-count">${p.media.length} media</span>` : '';
+        const adminHtml = adminMode ? `
+          <div class="admin-bar">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="number" id="pr-${p.sku}" value="${p.price}" />
+              <button class="btn" style="padding:4px 8px; font-size:11px;" onclick="updatePrice('${p.sku}')">Save ₹</button>
+            </div>
+            <label style="font-size:11px; color:var(--accent-dark); cursor:pointer;">
+              + Upload Photo/Video
+              <input type="file" accept="image/*,video/*" style="display:none;" onchange="uploadMedia('${p.sku}', this)" />
+            </label>
+          </div>` : '';
+
+        return `
+          <div class="card">
+            <div class="media-box" onclick="openMedia('${p.sku}')">
+              ${mediaHtml}${countBadge}
+            </div>
+            <div class="card-body">
+              <div class="sku-row"><span>${p.sku}</span><span>${p.category}</span></div>
+              <div class="title">${p.name}</div>
+              <div class="meta">Size: ${p.size || '-'} • Color: ${p.color || '-'}</div>
+              <div class="price-row">
+                <div>
+                  <div class="price">₹${p.price}</div>
+                  <div class="stock ${p.stock <= 0 ? 'out' : ''}">${p.stock > 0 ? p.stock + ' in stock' : 'Sold Out'}</div>
+                </div>
+                <button class="btn btn-primary" ${p.stock <= 0 ? 'disabled' : ''} onclick="addToCart('${p.sku}')">Add</button>
+              </div>
+              ${adminHtml}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function addToCart(sku) {
+      const p = products.find(x => x.sku === sku);
+      if (!p) return;
+      const existing = cart.find(c => c.sku === sku);
+      if (existing) existing.qty += 1;
+      else cart.push({ sku: p.sku, name: p.name, price: p.price, qty: 1 });
+      document.getElementById('cartCount').textContent = cart.reduce((a, b) => a + b.qty, 0);
+    }
+
+    function openCart() {
+      const el = document.getElementById('cartItems');
+      if (!cart.length) {
+        el.innerHTML = '<p style="color:var(--muted);">Your cart is empty.</p>';
+      } else {
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        el.innerHTML = cart.map(c =>
+          `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:13.5px;">
+            <span>${c.name} (${c.sku}) × ${c.qty}</span>
+            <strong>₹${c.price * c.qty}</strong>
+          </div>`
+        ).join('') + `<div style="text-align:right; font-size:16px; font-weight:700; margin-top:8px;">Total: ₹${total}</div>`;
+      }
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    async function placeOrder() {
+      if (!cart.length) return alert('Cart is empty!');
+      const customer_name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddr').value.trim();
+      const upi_ref = document.getElementById('upiRef').value.trim();
+      if (!customer_name || !phone || !address) return alert('Please enter Name, Phone, and Address.');
+
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer_name, phone, address, upi_ref, items: cart })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        const ord = data.order;
+        const msg = encodeURIComponent(
+          `Hello SB Collection! New Prepaid Order ${ord.order_id}\nName: ${customer_name}\nPhone: ${phone}\nAddress: ${address}\nTotal: ₹${ord.total}\nPolicy: Prepaid Only | No Return`
+        );
+        cart = [];
+        document.getElementById('cartCount').textContent = '0';
+        closeModal('cartModal');
+        await loadProducts();
+        if (confirm(`Order ${ord.order_id} saved (₹${ord.total})! Open WhatsApp to send payment screenshot?`)) {
+          window.open(`https://wa.me/918983559326?text=${msg}`, '_blank');
+        }
+      } else {
+        alert(data.error || 'Order failed');
+      }
+    }
+
+    async function updatePrice(sku) {
+      const val = document.getElementById(`pr-${sku}`).value;
+      const res = await fetch('/api/products/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sku, price: Number(val) })
+      });
+      const data = await res.json();
+      if (data.ok) { await loadProducts(); alert(`Updated ${sku} to ₹${val}`); }
+    }
+
+    async function uploadMedia(sku, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'X-SKU': sku, 'X-Filename': file.name },
+        body: file
+      });
+      const data = await res.json();
+      if (data.ok) { await loadProducts(); alert('Photo/Video uploaded!'); }
+      else alert(data.error || 'Upload failed');
+    }
+
+    function openMedia(sku) {
+      const p = products.find(x => x.sku === sku);
+      if (!p) return;
+      document.getElementById('mediaTitle').textContent = `${p.name} (${p.sku})`;
+      document.getElementById('mediaMeta').textContent = `Category: ${p.category} | Size: ${p.size} | Price: ₹${p.price} | Stock: ${p.stock}`;
+      const gal = document.getElementById('mediaGallery');
+      gal.innerHTML = (p.media && p.media.length)
+        ? p.media.map(m => m.type === 'video' ? `<video src="${m.url}" controls></video>` : `<img src="${m.url}" />`).join('')
+        : '<p style="color:var(--muted); font-size:13px;">No photos or videos uploaded yet. Turn on "Owner Mode" in the top bar to upload!</p>';
+      document.getElementById('mediaModal').classList.add('open');
+    }
+
+    async function openZohoModal() {
+      const res = await fetch('/api/zoho/status');
+      const st = await res.json();
+      document.getElementById('zohoStatusText').textContent = st.connected ? 'Connected to Zoho Books' : 'Token not set (Catalog loaded from SB Sheet)';
+      document.getElementById('zohoOrgId').value = st.organization_id || '60096037496';
+      document.getElementById('zohoModal').classList.add('open');
+    }
+
+    async function saveZohoConfig() {
+      const organization_id = document.getElementById('zohoOrgId').value.trim();
+      const access_token = document.getElementById('zohoToken').value.trim();
+      await fetch('/api/zoho/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ organization_id, access_token })
+      });
+      openZohoModal();
+    }
+
+    async function syncFromZoho() {
+      const res = await fetch('/api/zoho/sync', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) { await loadProducts(); alert(`Synced ${data.updated} items from Zoho Books!`); }
+      else alert(data.error || 'Sync failed');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    loadProducts();
+  </script>
+</body>
+</html>
