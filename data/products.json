@@ -1731,14 +1731,25 @@
   {
     "id": "LOT-0134",
     "sku": "LOT-0134",
-    "name": "Anti-Tarnish Item (10-Dec Line 24)",
+    "name": "Anti-Tarnish Ruby Stone Rings Collection",
     "category": "Anti-Tarnish",
     "size": "-",
-    "color": "-",
+    "color": "Gold / Ruby Red",
     "stock": 100,
     "price": 150,
     "buy_price": 75.0,
-    "media": [],
+    "media": [
+      {
+        "url": "/uploads/LOT-0134_tray_top.jpg",
+        "type": "image",
+        "name": "Tray Top View"
+      },
+      {
+        "url": "/uploads/LOT-0134_tray_angle.jpg",
+        "type": "image",
+        "name": "Close-up View"
+      }
+    ],
     "zoho_synced": true
   },
   {
