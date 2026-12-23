@@ -180,7 +180,7 @@
         if (activeCat !== 'All' && p.category !== activeCat) return false;
         if (!q) return true;
         return (p.name + ' ' + p.sku + ' ' + p.category).toLowerCase().includes(q);
-      });
+      }).sort((a, b) => ((b.media && b.media.length) ? 1 : 0) - ((a.media && a.media.length) ? 1 : 0));
 
       const grid = document.getElementById('productGrid');
       grid.innerHTML = filtered.map(p => {
