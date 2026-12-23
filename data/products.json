@@ -1081,7 +1081,7 @@
   {
     "id": "LOT-0084",
     "sku": "LOT-0084",
-    "name": "AL-Meera",
+    "name": "AL-Meera (Full 3-Piece Set)",
     "category": "Co-ord Sets",
     "size": "2XL",
     "color": "Powder Blue",
@@ -1090,9 +1090,24 @@
     "buy_price": 2800.0,
     "media": [
       {
+        "url": "/uploads/LOT-0084_kurta.jpg",
+        "type": "image",
+        "name": "Full Front Kurta"
+      },
+      {
+        "url": "/uploads/LOT-0084_dupatta.jpg",
+        "type": "image",
+        "name": "Cutwork Dupatta"
+      },
+      {
+        "url": "/uploads/LOT-0084_pant.jpg",
+        "type": "image",
+        "name": "Pleated Palazzo Pant"
+      },
+      {
         "url": "/uploads/LOT-0084_xxl.jpg",
         "type": "image",
-        "name": "AL-Meera 2XL (Powder Blue)"
+        "name": "Sleeve Cutwork Detail"
       }
     ],
     "zoho_synced": true
