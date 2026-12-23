@@ -1083,12 +1083,18 @@
     "sku": "LOT-0084",
     "name": "AL-Meera",
     "category": "Co-ord Sets",
-    "size": "-",
-    "color": "-",
-    "stock": 4,
+    "size": "2XL",
+    "color": "Powder Blue",
+    "stock": 3,
     "price": 4399,
     "buy_price": 2800.0,
-    "media": [],
+    "media": [
+      {
+        "url": "/uploads/LOT-0084_xxl.jpg",
+        "type": "image",
+        "name": "AL-Meera 2XL (Powder Blue)"
+      }
+    ],
     "zoho_synced": true
   },
   {
