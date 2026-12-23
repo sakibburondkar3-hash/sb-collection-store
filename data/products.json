@@ -1090,6 +1090,11 @@
     "buy_price": 2800.0,
     "media": [
       {
+        "url": "/uploads/LOT-0084_mannequin.jpg",
+        "type": "image",
+        "name": "Full 3-Piece Boutique Display"
+      },
+      {
         "url": "/uploads/LOT-0084_kurta.jpg",
         "type": "image",
         "name": "Full Front Kurta"
