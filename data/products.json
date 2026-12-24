@@ -1146,14 +1146,35 @@
   {
     "id": "LOT-0087",
     "sku": "LOT-0087",
-    "name": "Qeen Studio",
+    "name": "Qeen Studio (Full 3-Piece Set)",
     "category": "Co-ord Sets",
     "size": "-",
-    "color": "-",
+    "color": "Deep Plum / Wine Purple",
     "stock": 4,
     "price": 3199,
     "buy_price": 2000.0,
-    "media": [],
+    "media": [
+      {
+        "url": "/uploads/LOT-0087_1.jpg",
+        "type": "image",
+        "name": "Front Display"
+      },
+      {
+        "url": "/uploads/LOT-0087_2.jpg",
+        "type": "image",
+        "name": "Full Angle"
+      },
+      {
+        "url": "/uploads/LOT-0087_3.jpg",
+        "type": "image",
+        "name": "Back & Dupatta"
+      },
+      {
+        "url": "/uploads/LOT-0087_4.jpg",
+        "type": "image",
+        "name": "Side & Sleeve"
+      }
+    ],
     "zoho_synced": true
   },
   {
